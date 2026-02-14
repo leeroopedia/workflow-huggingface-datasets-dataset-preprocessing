@@ -1,0 +1,43 @@
+# Default preprocessing pipeline configuration
+#
+# This file configures the preprocessing steps for the pipeline.
+# Modify these values for your specific use case.
+
+# Dataset loading
+dataset:
+  name: "stanfordnlp/imdb"       # HuggingFace Hub dataset name or local path
+  split: "train[:1000]"          # Dataset split to load (use slicing for subsets)
+
+# Step 2: Column transformations
+columns:
+  rename: {}                     # Mapping of old_name: new_name
+  remove: []                     # List of column names to drop
+  flatten: false                 # Flatten nested struct columns
+
+# Step 3: Map transformation
+map:
+  enabled: false                 # Set to true to apply a map function
+  batched: true                  # Process examples in batches (faster)
+  batch_size: 1000               # Batch size for map
+  remove_columns: []             # Columns to remove during map
+
+# Step 4: Filtering
+filter:
+  enabled: false                 # Set to true to apply filtering
+  min_text_length: null          # Minimum text length (for text datasets)
+  max_text_length: null          # Maximum text length
+
+# Step 5: Split, shuffle, and select
+split:
+  test_size: 0.2                 # Fraction or count for test split (null to skip)
+  shuffle: true                  # Shuffle before splitting
+  seed: 42                       # Random seed for reproducibility
+  stratify_by: null              # Column name for stratified splitting
+
+# Step 6: Output format
+format:
+  type: null                     # One of: torch, tensorflow, numpy, jax, pandas, polars, arrow, null
+  columns: null                  # List of columns to format (null = all)
+
+# Processing
+num_proc: null                   # Number of parallel processes (null = single process)

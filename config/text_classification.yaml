@@ -1,0 +1,44 @@
+# Preprocessing configuration for text classification tasks
+#
+# Optimized for NLP text classification pipelines.
+# Loads a text dataset, filters by length, and prepares train/test splits.
+
+# Dataset loading
+dataset:
+  name: "stanfordnlp/imdb"
+  split: "train"
+
+# Step 2: Column transformations
+columns:
+  rename:
+    text: "review"               # Rename for clarity
+  remove: []
+  flatten: false
+
+# Step 3: Map transformation
+map:
+  enabled: true
+  batched: true
+  batch_size: 1000
+  remove_columns: []
+
+# Step 4: Filtering
+filter:
+  enabled: true
+  min_text_length: 50            # Skip very short reviews
+  max_text_length: 5000          # Skip extremely long reviews
+
+# Step 5: Split, shuffle, and select
+split:
+  test_size: 0.2
+  shuffle: true
+  seed: 42
+  stratify_by: "label"           # Preserve label balance across splits
+
+# Step 6: Output format
+format:
+  type: null                     # Set to "torch" if using PyTorch
+  columns: null
+
+# Processing
+num_proc: 4
